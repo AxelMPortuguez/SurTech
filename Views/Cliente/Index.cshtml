@@ -1,0 +1,23 @@
+﻿@model List<Entities.Categoria>
+
+@{
+    ViewData["Title"] = "Inicio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/IndexCliente.css" />
+
+<h2 class="titulo-principal">Bienvenido a SurTech</h2>
+<p class="subtitulo">Selecciona una categoría para ver nuestros productos tecnológicos</p>
+
+<div class="categoria-grid">
+    @foreach (var categoria in Model)
+    {
+        <div class="card-categoria">
+            <a asp-controller="Cliente" asp-action="Productos" asp-route-idCategoria="@categoria.IdCategoria">
+                <img src="@Url.Content(categoria.ImagenUrl)" alt="@categoria.Nombre" />
+                <h3>@categoria.Nombre</h3>
+            </a>
+        </div>
+    }
+</div>

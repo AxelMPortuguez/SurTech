@@ -1,0 +1,430 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f5f5;
+    padding-top: 60px;
+    transition: background-color .3s, color .3s;
+}
+
+    body.dark-mode {
+        background: #2d2d2d;
+        color: #fff;
+    }
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #333;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+    .topbar .logo {
+        font-size: 1.4rem;
+        font-weight: bold;
+        text-align: center;
+    }
+
+.topbar-right {
+    position: absolute;
+    right: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.menu-toggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #444;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 20px;
+    z-index: 1100;
+}
+
+.sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 250px;
+    height: calc(100% - 60px);
+    background: #93E4B1;
+    padding: 20px;
+    overflow-y: auto;
+    transition: transform .3s ease;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+    /* Quitar todos los puntos de lista */
+    .sidebar ul,
+    .sidebar .menu,
+    .sidebar .submenu {
+        list-style: none !important;
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+    }
+
+        .sidebar li::marker,
+        .sidebar .submenu li::marker {
+            content: none !important;
+        }
+
+        .sidebar li,
+        .sidebar .submenu li {
+            list-style-type: none !important;
+            padding-left: 0 !important;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+            .sidebar ul li a,
+            .sidebar .submenu-toggle {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 45px;
+                padding: 0 44px;
+                width: 100%;
+                background: #fff;
+                border: 1px solid #e0e0e0;
+                border-radius: 6px;
+                color: #222;
+                font-weight: bold;
+                text-decoration: none;
+                font-size: 1rem;
+                transition: background-color .2s ease;
+            }
+
+                .sidebar ul li a:hover,
+                .sidebar .submenu-toggle:hover {
+                    background: #d3f4e3;
+                }
+
+                .sidebar ul li a i,
+                .sidebar .submenu-toggle i:first-child {
+                    position: absolute;
+                    left: 12px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                }
+
+body.sidebar-hidden .sidebar {
+    transform: translateX(-100%);
+}
+
+.layout-container {
+    display: flex;
+    flex: 1;
+}
+
+.content-area {
+    margin-left: 250px;
+    padding: 30px;
+    width: 100%;
+    transition: margin-left .3s ease;
+}
+
+body.sidebar-hidden .content-area {
+    margin-left: 0;
+}
+
+body.dark-mode .content-area {
+    background: #2d2d2d;
+    color: #fff;
+}
+
+body:not(.dark-mode) .titulo-principal,
+body:not(.dark-mode) .subtitulo {
+    color: #000;
+}
+
+body.dark-mode .titulo-principal,
+body.dark-mode .subtitulo {
+    color: #fff;
+}
+
+.card-categoria {
+    text-align: center;
+    margin-bottom: 30px;
+    border: 3px solid #93E4B1;
+    border-radius: 10px;
+    padding: 10px;
+    transition: background-color .3s;
+}
+
+    .card-categoria:hover {
+        background: #e6f4ec;
+    }
+
+    .card-categoria img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        display: block;
+        margin: 0 auto 10px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.2);
+    }
+
+    .card-categoria a {
+        text-decoration: none;
+    }
+
+        .card-categoria a h3 {
+            color: #000;
+            text-decoration: none;
+        }
+
+body.dark-mode .card-categoria a h3 {
+    color: #000;
+}
+
+.profile-dropdown, .cart-dropdown {
+    position: relative;
+}
+
+.profile-btn, .cart-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.profile-menu, .cart-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 250px;
+    z-index: 1001;
+    padding: 10px;
+}
+
+    .profile-menu a, .profile-menu button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 8px 12px;
+        text-decoration: none;
+        color: #333;
+        background: none;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+        .profile-menu a:hover, .profile-menu button:hover {
+            background: #f0f0f0;
+        }
+
+.profile-dropdown:hover .profile-menu,
+.cart-dropdown:hover .cart-menu {
+    display: block;
+}
+
+.cart-menu .tabs {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+    .cart-menu .tabs li {
+        flex: 1;
+        text-align: center;
+        padding: 8px;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        font-weight: bold;
+        color: #333;
+        background: #f8f8f8;
+        transition: background-color .2s;
+    }
+
+        .cart-menu .tabs li.active {
+            border-bottom: 2px solid #333;
+            background: #fff;
+        }
+
+.cart-menu .tab-content {
+    display: none;
+}
+
+    .cart-menu .tab-content.active {
+        display: block;
+    }
+
+@keyframes animFondo {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    25% {
+        background-position: 100% 0%;
+    }
+
+    50% {
+        background-position: 100% 100%;
+    }
+
+    75% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+.sidebar .has-submenu {
+    margin-bottom: 15px;
+}
+
+.sidebar .submenu-toggle .caret {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform .2s ease;
+}
+
+.sidebar .has-submenu.open .submenu-toggle .caret {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.sidebar .submenu {
+    display: none;
+    list-style: none;
+    padding-left: 10px;
+    margin-top: 8px;
+}
+
+.sidebar .has-submenu.open .submenu {
+    display: block;
+}
+
+.sidebar .submenu li {
+    margin: 6px 0;
+}
+
+.sidebar .submenu a {
+    display: block;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #222;
+    font-weight: normal;
+}
+
+    .sidebar .submenu a:hover {
+        background: #d3f4e3;
+    }
+
+@media (max-width:768px) {
+    .sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-hidden .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .content-area {
+        margin-left: 0;
+    }
+
+    .cart-btn, .profile-btn {
+        font-size: 0;
+    }
+
+        .cart-btn i, .profile-btn i {
+            font-size: 1.2rem;
+            margin-right: 0;
+        }
+}
+
+.footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+    font-size: .9rem;
+}
+
+.titulo-principal {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-top: 60px;
+    color: #2c3e50;
+}
+
+.subtitulo {
+    text-align: center;
+    font-size: 1.2rem;
+    margin: 20px !important;
+    color: #555;
+}
+
+.logo {
+    color: #93E4B1;
+}
+
+a {
+    text-decoration: none;
+}
+
+.sidebar-logo {
+    text-align: center;
+    padding: 10px 0;
+}
+
+    .sidebar-logo img {
+        width: 225px; 
+        height: auto;
+        display: block;
+        margin: 10px auto 0;
+        opacity: .95;
+    }
+
+
+        .sidebar-logo img:hover {
+            opacity: 1;
+        }

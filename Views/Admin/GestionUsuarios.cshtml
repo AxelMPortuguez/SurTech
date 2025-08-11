@@ -1,0 +1,105 @@
+﻿@model Entities.ViewModelUsuarios
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/GestionUsuarios.css" />
+
+<div class="fondo-animado"></div>
+
+<div class="gestion-usuarios">
+    <h2>Gestión de Usuarios</h2>
+
+    <ul class="tabs">
+        <li class="tab active" data-tab="registro">Registrar Usuario</li>
+        <li class="tab" data-tab="lista">Usuarios</li>
+    </ul>
+
+    <div class="tab-content registro active">
+        <form id="formRegistro">
+            <input type="text" id="nombreUsuario" placeholder="Nombre de usuario" required />
+            <input type="email" id="correoUsuario" placeholder="Correo" required />
+            <input type="password" id="contrasenaUsuario" placeholder="Contraseña" required />
+            <select id="rolUsuario">
+                @foreach (var rol in Model.Roles)
+                {
+                    <option value="@rol.IdRol">@rol.NombreRol</option>
+                }
+            </select>
+            <button type="submit">Registrar</button>
+        </form>
+    </div>
+
+    <div class="tab-content lista">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaUsuarios">
+                @foreach (var user in Model.Usuarios)
+                {
+                    <tr data-id="@user.IdUsuario"
+                        data-nombre="@user.NombreUsuario"
+                        data-correo="@user.CorreoUsuario"
+                        data-idrol="@user.IdRol">
+                        <td>@user.NombreUsuario</td>
+                        <td>@user.CorreoUsuario</td>
+                        <td>@user.NombreRol</td>
+                        <td>
+                            <button type="button" class="btn-editar">Editar</button>
+                            <form method="post" asp-action="EliminarUsuario" asp-controller="Admin" style="display:inline;">
+                                <input type="hidden" name="id" value="@user.IdUsuario" />
+                                <button type="submit" class="btn-eliminar">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal" id="modalEditar">
+    <div class="modal-content">
+        <h3>Editar Usuario</h3>
+        <form id="formEditar" method="post" asp-action="EditarUsuario" asp-controller="Admin">
+            <input type="hidden" name="IdUsuario" id="editIdUsuario" />
+            <input type="text" name="NombreUsuario" id="editNombreUsuario" placeholder="Nombre" required />
+            <input type="email" name="CorreoUsuario" id="editCorreoUsuario" placeholder="Correo" required />
+            <input type="password" name="ContrasenaUsuario" id="editContrasenaUsuario" placeholder="Contraseña" required />
+            <select name="IdRol" id="editRolUsuario">
+                @foreach (var rol in Model.Roles)
+                {
+                    <option value="@rol.IdRol">@rol.NombreRol</option>
+                }
+            </select>
+            <button type="submit">Guardar Cambios</button>
+            <button type="button" id="btnCerrarModal">Cancelar</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/GestionUsuarios.js"></script>
+
+    <script>
+        @if (TempData["Mensaje"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: '@TempData["Tipo"]',
+                        title: '@TempData["Mensaje"]',
+                        showConfirmButton: false,
+                        timer: 2500
+                    });
+                </text>
+        }
+    </script>
+}

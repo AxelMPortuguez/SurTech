@@ -1,0 +1,46 @@
+﻿<div class="sidebar">
+    <ul>
+
+        <li>
+            <a asp-controller="Cliente" asp-action="Index">
+                <i class="fa fa-home"></i> Inicio
+            </a>
+        </li>
+        <li>
+            <a asp-controller="Admin" asp-action="Productos">
+                <i class="fa fa-box"></i> Productos
+            </a>
+        </li>
+        <li>
+            <a asp-controller="Cliente" asp-action="Sucursales">
+                <i class="fa fa-map-marker-alt"></i> Sucursales
+            </a>
+        </li>
+        <li>
+            <a asp-controller="Cliente" asp-action="Contacto">
+                <i class="fa fa-envelope"></i> Contacto
+            </a>
+        </li>
+
+        <hr />
+
+        <li>
+            <a asp-controller="Admin" asp-action="GestionProductos">
+                <i class="fa fa-plus-circle"></i> Gestión de Productos
+            </a>
+        </li>
+        <li>
+            <a asp-controller="Admin" asp-action="GestionUsuarios">
+                <i class="fa fa-users-cog"></i> Gestión de Usuarios
+            </a>
+        </li>
+        <li>
+            <a asp-controller="Admin" asp-action="PedidosGlobales">
+                <i class="fa fa-clipboard-list"></i> Pedidos Globales
+            </a>
+        </li>
+    </ul>
+    <div class="sidebar-logo">
+        <img src="~/Resources/fondo.svg" alt="SurTech" />
+    </div>
+</div>

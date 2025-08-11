@@ -1,0 +1,79 @@
+﻿@{
+    Layout = null;
+    var rolCookie = Context.Request.Cookies["RolId"];
+    int rol = string.IsNullOrEmpty(rolCookie) ? 0 : int.Parse(rolCookie);
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SurTech</title>
+
+    <link rel="stylesheet" href="~/css/layout.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+   
+    <div class="fondo-animado"></div>
+    <div class="bg-overlay"></div>
+
+ 
+    <div class="topbar">
+        <button class="menu-toggle"><i class="fa fa-bars"></i></button>
+
+        <div class="topbar-left">
+            <span class="logo">SurTech</span>
+        </div>
+
+        <div class="topbar-right">
+            @if (rol != 1)
+            {
+                <a class="cart-btn" href="/Carrito/Index">
+                    <i class="fa fa-shopping-cart"></i> Carrito
+                </a>
+            }
+
+            <div class="profile-dropdown">
+                <button class="profile-btn"><i class="fa fa-user"></i> Perfil</button>
+                <div class="profile-menu">
+                    <a href="#" id="btnToggleDarkMode"><i class="fa fa-moon"></i> Modo Oscuro</a>
+                    <a asp-controller="Usuario" asp-action="EditarPerfil">Editar Perfil</a>
+                    <a asp-controller="Login" asp-action="InicioSesion">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="layout-container">
+        @if (rol == 1)
+        {
+            @Html.Partial("_SidebarAdmin")
+        }
+        else if (rol == 2)
+        {
+            @Html.Partial("_SidebarCliente")
+        }
+
+        <main class="content-area">
+            @RenderBody()
+        </main>
+    </div>
+
+   
+    <footer class="footer">
+        <p>&copy; @DateTime.Now.Year SurTech. Todos los derechos reservados.</p>
+    </footer>
+
+ 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/layout.js"></script>
+
+ 
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

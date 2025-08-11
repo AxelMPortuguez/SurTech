@@ -1,0 +1,127 @@
+﻿@using System.Globalization
+@{
+    ViewData["Title"] = "Carrito & Pedidos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var carrito = (List<Entities.CarritoItem>)(ViewBag.Carrito ?? new List<Entities.CarritoItem>());
+    var pedidos = (List<Entities.Compra>)(ViewBag.Pedidos ?? new List<Entities.Compra>());
+}
+
+<link rel="stylesheet" href="~/css/Carrito.css" />
+
+<h2 class="titulo-principal">Tu Carrito</h2>
+<p class="subtitulo">Revisa tus artículos y confirma tu compra.</p>
+
+<div class="carrito-wrapper">
+    <div class="tabs-cart">
+        <button class="tab-btn active" data-tab="tab-carrito">Carrito</button>
+        <button class="tab-btn" data-tab="tab-pedidos">Pedidos</button>
+    </div>
+
+    <div id="tab-carrito" class="tab-panel active">
+        @if (carrito.Count == 0)
+        {
+            <div class="empty">Tu carrito está vacío.</div>
+        }
+        else
+        {
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody id="cartBody">
+                    @foreach (var it in carrito)
+                    {
+                        <tr data-id="@it.IdProducto"
+                            data-precio="@it.Precio.ToString(CultureInfo.InvariantCulture)">
+                            <td class="prod">
+                                <img src="@Url.Content(it.ImagenUrl ?? "~/images/no-image.png")" alt="@it.Nombre" />
+                                <span>@it.Nombre</span>
+                            </td>
+
+                            <td class="col-precio">
+                                ₡ @it.Precio.ToString("N2")
+                            </td>
+
+                            <td>
+                                <input type="number" min="1" step="1" class="qty" value="@it.Cantidad" />
+                            </td>
+
+                            <td class="sub"
+                                data-subtotal="@it.Subtotal.ToString(CultureInfo.InvariantCulture)">
+                                ₡ @it.Subtotal.ToString("N2")
+                            </td>
+
+                            <td><button class="btn-del">Eliminar</button></td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="total-label">Total</td>
+                        <td id="cartTotal" class="total-value">
+                            ₡ @(carrito.Sum(x => x.Subtotal).ToString("N2"))
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="actions">
+                <button id="btnConfirmar" class="btn-primary">Confirmar compra</button>
+            </div>
+        }
+    </div>
+
+    <div id="tab-pedidos" class="tab-panel">
+        @if (pedidos.Count == 0)
+        {
+            <div class="empty">Aún no tienes pedidos.</div>
+        }
+        else
+        {
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in pedidos)
+                    {
+                        <tr>
+                            <td>@p.IdCompra</td>
+                            <td>@p.FechaCompra.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>₡ @p.Total.ToString("N2")</td>
+                            <td><button class="btn-ver" data-id="@p.IdCompra">Ver detalle</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div id="detallePedidoModal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <button class="modal-close" id="closeDetalle">✕</button>
+                    <div id="detallePedidoBody"></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/Carrito.js"></script>
+}
+

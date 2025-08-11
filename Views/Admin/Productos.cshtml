@@ -1,0 +1,65 @@
+﻿@model List<Entities.Productos>
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Productos (Admin)";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var af = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+<meta name="request-verification-token" content="@af" />
+<link rel="stylesheet" href="~/css/admin.css" />
+
+<h2 class="page-title">Productos</h2>
+
+<div class="toolbar">
+    <input id="txtBuscar" class="input" type="text" placeholder="Buscar por nombre o categoría..." />
+    
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="empty">No hay productos registrados.</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Imagen</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th class="right">Precio</th>
+                    <th class="right">Stock</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyProductos">
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.IdProducto</td>
+                        <td>
+                            <img class="thumb" src="@Url.Content(p.ImagenUrl ?? "~/images/no-image.png")" alt="@p.Nombre" />
+                        </td>
+                        <td>@p.Nombre</td>
+                        <td>@p.NombreCategoria</td>
+                        <td class="right">₡ @p.Precio.ToString("N2")</td>
+                        <td class="right">@p.Stock</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById('txtBuscar')?.addEventListener('input', function () {
+          const term = this.value.toLowerCase();
+          document.querySelectorAll('#tbodyProductos tr').forEach(tr => {
+            const txt = tr.innerText.toLowerCase();
+            tr.style.display = txt.includes(term) ? '' : 'none';
+          });
+        });
+    </script>
+}

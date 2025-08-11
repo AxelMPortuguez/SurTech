@@ -1,0 +1,49 @@
+﻿@model Entities.EditarPerfil
+@{
+    ViewData["Title"] = "Editar Perfil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/EditarPerfil.css" />
+
+<h2>Editar Perfil</h2>
+
+@if (TempData["PerfilOk"] != null)
+{
+    <div class="alert ok">@TempData["PerfilOk"]</div>
+}
+
+<form asp-action="EditarPerfil" method="post" class="perfil-form" novalidate>
+    @Html.AntiForgeryToken()
+
+    <div class="field">
+        <label for="NombreUsuario">Nombre</label>
+        <input asp-for="NombreUsuario" id="NombreUsuario" maxlength="20" required placeholder="Tu nombre" />
+        <span asp-validation-for="NombreUsuario" class="text-error"></span>
+    </div>
+
+    <div class="field">
+        <label for="CorreoUsuario">Correo</label>
+        <input asp-for="CorreoUsuario" id="CorreoUsuario" type="email" maxlength="100" required placeholder="tu@correo.com" />
+        <span asp-validation-for="CorreoUsuario" class="text-error"></span>
+    </div>
+
+    <div class="field">
+        <label for="NuevaContrasena">Nueva contraseña (opcional)</label>
+        <div class="pwd-row">
+            <input asp-for="NuevaContrasena" id="NuevaContrasena" type="password" maxlength="20" placeholder="Dejar en blanco para no cambiar" />
+            <button type="button" id="togglePwd" class="btn-light" aria-label="Mostrar u ocultar contraseña">Mostrar</button>
+        </div>
+        <span asp-validation-for="NuevaContrasena" class="text-error"></span>
+    </div>
+
+    <div class="actions">
+        <button type="submit" class="btn-primary">Guardar cambios</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/EditarPerfil.js"></script>
+}
+

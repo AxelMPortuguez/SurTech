@@ -1,0 +1,198 @@
+﻿.gestion-productos {
+    padding: 30px 16px;
+}
+
+.tabs {
+    list-style: none;
+    display: flex;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 20px;
+    padding-left: 0;
+    gap: 6px;
+}
+
+    .tabs .tab {
+        padding: 10px 20px;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        background: #f1f1f1;
+        border-radius: 6px 6px 0 0;
+        user-select: none;
+    }
+
+        .tabs .tab.active {
+            border-color: #333;
+            background: #fff;
+            font-weight: 600;
+        }
+
+.tab-content {
+    display: none;
+}
+
+    .tab-content.active {
+        display: block;
+    }
+
+form input,
+form select,
+form textarea {
+    display: block;
+    margin-bottom: 12px;
+    padding: 10px;
+    width: 100%;
+    max-width: 520px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+form button {
+    padding: 10px 20px;
+    background: #333;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+    form button:hover {
+        background: #555;
+    }
+
+.file-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.preview {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid #93E4B1;
+    display: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+}
+
+.gestion-productos table th {
+    color: #111;
+}
+
+body.dark-mode .gestion-productos table th {
+    color: #fff !important;
+}
+
+.col-desc {
+    max-width: 380px;
+    word-wrap: break-word;
+}
+
+.mini-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid #93E4B1;
+}
+
+.btn-editar,
+.btn-eliminar {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.btn-editar {
+    background: #0d6efd;
+    color: #fff;
+}
+
+    .btn-editar:hover {
+        background: #0b5ed7;
+    }
+
+.btn-eliminar {
+    background: #dc3545;
+    color: #fff;
+}
+
+    .btn-eliminar:hover {
+        background: #c82333;
+    }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+    .modal.show {
+        display: flex !important;
+    }
+
+.modal-content {
+    background: #fff;
+    padding: 22px;
+    width: min(560px, 92vw);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: #fff;
+}
+
+    .btn-cancel:hover {
+        background: #5c636a;
+    }
+
+h2 {
+    margin-bottom: 40px;
+}
+
+body.dark-mode .gestion-productos .tabs .tab {
+    color: #000 !important;
+}
+
+    body.dark-mode .gestion-productos .tabs .tab.active {
+        color: #000 !important;
+    }
+
+body.dark-mode .gestion-productos form input,
+body.dark-mode .gestion-productos form select,
+body.dark-mode .gestion-productos form textarea {
+    background: #111;
+    color: #e5e7eb;
+    border-color: #333;
+}
+
+body.dark-mode .gestion-productos .modal-content {
+    background: #111;
+    color: #e5e7eb;
+}

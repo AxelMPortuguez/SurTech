@@ -1,0 +1,121 @@
+﻿@model Entities.ViewModelProductos
+@{
+    ViewData["Title"] = "Gestión de Productos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/GestionProductos.css" />
+
+<div class="gestion-productos">
+    <h2>Gestión de Productos</h2>
+
+    <ul class="tabs">
+        <li class="tab active" data-tab="registro">Registrar Producto</li>
+        <li class="tab" data-tab="lista">Productos</li>
+    </ul>
+    <div class="tab-content registro active">
+
+        <form id="formRegistroProducto" enctype="multipart/form-data">
+            <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" required />
+            <textarea id="Descripcion" name="Descripcion" placeholder="Descripción" rows="3" maxlength="255"></textarea>
+            <input type="number" id="Precio" name="Precio" placeholder="Precio" step="0.01" min="0" required />
+            <input type="number" id="Stock" name="Stock" placeholder="Stock" min="0" required />
+
+            <select id="IdCategoria" name="IdCategoria" required>
+                @foreach (var c in Model.Categorias)
+                {
+                    <option value="@c.IdCategoria">@c.Nombre</option>
+                }
+            </select>
+
+            <div class="file-row">
+                <input type="file" id="ImagenFile" name="ImagenFile" accept="image/*" />
+                <img id="previewRegistro" class="preview" alt="preview" style="display:none;" />
+            </div>
+
+            <button type="submit">Registrar</button>
+        </form>
+    </div>
+
+    <div class="tab-content lista">
+        <table>
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos">
+                @foreach (var p in Model.Productos)
+                {
+                    <tr data-id="@p.IdProducto"
+                        data-nombre="@p.Nombre"
+                        data-descripcion="@p.Descripcion"
+                        data-precio="@p.Precio"
+                        data-stock="@p.Stock"
+                        data-img="@p.ImagenUrl"
+                        data-idcat="@p.IdCategoria">
+                        <td>
+                            @if (!string.IsNullOrEmpty(p.ImagenUrl))
+                            {
+                                <img src="@Url.Content(p.ImagenUrl)" alt="@p.Nombre" class="mini-img" />
+                            }
+                        </td>
+                        <td>@p.Nombre</td>
+                        <td class="col-desc">@p.Descripcion</td>
+                        <td>₡ @p.Precio.ToString("N2")</td>
+                        <td>@p.Stock</td>
+                        <td>@p.NombreCategoria</td>
+                        <td>
+                            <button type="button" class="btn-editar">Editar</button>
+                            <button type="button" class="btn-eliminar" data-id="@p.IdProducto">Eliminar</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal" id="modalEditarProducto" style="display:none;">
+    <div class="modal-content">
+        <h3>Editar Producto</h3>
+
+        <form id="formEditarProducto" enctype="multipart/form-data">
+            <input type="hidden" name="IdProducto" id="editIdProducto" />
+            <input type="hidden" name="ImagenUrl" id="editImagenActual" />
+
+            <input type="text" name="Nombre" id="editNombre" placeholder="Nombre" required />
+            <textarea name="Descripcion" id="editDescripcion" placeholder="Descripción" rows="3" maxlength="255"></textarea>
+            <input type="number" name="Precio" id="editPrecio" placeholder="Precio" step="0.01" min="0" required />
+            <input type="number" name="Stock" id="editStock" placeholder="Stock" min="0" required />
+
+            <select name="IdCategoria" id="editIdCategoria" required>
+                @foreach (var c in Model.Categorias)
+                {
+                    <option value="@c.IdCategoria">@c.Nombre</option>
+                }
+            </select>
+
+            <div class="file-row">
+                <input type="file" id="editImagenFile" name="ImagenFile" accept="image/*" />
+                <img id="previewEditar" class="preview" alt="preview" style="display:none;" />
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit">Guardar Cambios</button>
+                <button type="button" id="btnCerrarModalProd" class="btn-cancel">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/GestionProductos.js"></script>
+}

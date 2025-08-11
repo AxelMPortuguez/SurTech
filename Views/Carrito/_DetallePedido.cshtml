@@ -1,0 +1,29 @@
+﻿@model List<Entities.DetalleCompra>
+<link rel="stylesheet" href="~/css/Detalle.css" />
+
+@if (Model == null || !Model.Any())
+{
+    <div class="empty">Sin detalle.</div>
+}
+else
+{
+    <div class="pedido-detalle-list">
+        @foreach (var d in Model)
+        {
+            <div class="pedido-detalle-item">
+                <div class="thumb">
+                    <img src="@Url.Content(d.ImagenUrl ?? "~/images/no-image.png")" alt="@d.Nombre" />
+                </div>
+                <div class="info">
+                    <h4>@d.Nombre</h4>
+                    <div class="meta">
+                        <span><strong>Cantidad:</strong> @d.Cantidad</span>
+                        <span><strong>Precio unit:</strong> ₡ @d.PrecioUnitario.ToString("N2")</span>
+                        <span><strong>Subtotal:</strong> ₡ @(d.Subtotal.ToString("N2"))</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
